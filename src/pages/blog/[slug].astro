@@ -33,6 +33,7 @@ const jsonLd = {
       description: fm.excerpt,
       datePublished: date,
       dateModified: modified,
+      inLanguage: 'en-US',
       ...(fm.author ? { author: { '@type': 'Person', name: fm.author } } : {}),
       publisher: { '@type': 'Organization', name: site.name, url: new URL('/', Astro.site).toString() },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },

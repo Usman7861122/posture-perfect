@@ -21,6 +21,11 @@ const isCond = s.kind === 'condition';
 const root = isCond ? '/condition-we-treat/' : '/treatments/';
 const rootLabel = isCond ? 'Conditions' : 'Treatments';
 const base = `${root}${s.slug}/`;
+// Contextual links from a condition or treatment page to a related article.
+const articleLinks: Record<string, { t: string; h: string }[]> = {
+  '/condition-we-treat/low-back-pain/': [{ t: 'Tailbone Pain When Sitting: Causes, Relief and When to Seek Care', h: '/blog/tailbone-pain-when-sitting-dallas-mckinney/' }],
+};
+const readMore = articleLinks[base] ?? [];
 const relatedPool = isCond ? [...navT.core, ...navT.more] : navC.flatMap((g) => g.items);
 const relatedLinks = s.related.map((t) => { const m = relatedPool.find((i) => i.title === t); return { t, h: m ? navHref(m) : root }; });
 const badge = s.badge ?? { big: 'Non-surgical', small: 'Gentle · Painless · Supervised' };
@@ -146,6 +151,9 @@ const jsonLd = {
         <div class="mt-9 flex flex-wrap gap-2">
           {relatedLinks.map((r) => <a href={r.h} class="bg-ivory-200 px-4 py-2 text-sm text-forest-900 transition-colors hover:bg-forest-900 hover:text-ivory-50">{r.t}</a>)}
         </div>
+        {readMore.length > 0 && (
+          <p class="mt-6 text-sm text-muted">Related reading: {readMore.map((r) => <a href={r.h} class="text-forest-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-700">{r.t}</a>)}</p>
+        )}
       </Reveal>
       <Reveal client:visible className="relative min-h-[380px]">
         <div class="absolute inset-0 rounded-sm bg-forest-800 bg-cover bg-center" style={`background-image: ${bg(s.sideImage)}`} role="img" aria-label={`${s.title} at Posture Perfect Wellness Center`}></div>
