@@ -5,7 +5,7 @@ slug: tailbone-pain-when-sitting-dallas-mckinney
 date: 2026-11-30
 excerpt: "Tailbone pain when sitting or standing up? Learn common causes, safe ways to reduce pressure, and when to seek an evaluation in Dallas or McKinney, Texas."
 tag: "Back pain"
-imageAlt: "Adult sitting on a rear-cutout coccyx cushion at a desk."
+imageAlt: "Adult sitting at a desk with a laptop in a bright home office."
 ---
 
 A drive along the Dallas North Tollway, a day of meetings or a seat at your child’s basketball game should not require you to constantly shift your weight to avoid pain. If the discomfort is concentrated at the very bottom of your spine, particularly when you sit or rise from a chair, your tailbone may be involved.
