@@ -4,6 +4,8 @@ import MotionRoot from '../../lib/MotionRoot';
 import { site } from '../../data/site';
 import { team } from '../../data/content';
 
+const CONTACT_ENDPOINT = 'https://b2t7g4a7pzryrlq6l7tqubszfm0ksdov.lambda-url.us-east-1.on.aws/';
+
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const field =
@@ -17,8 +19,8 @@ export default function ContactForm() {
     setStatus('sending');
     const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
-      // TODO: connect a real endpoint (Formspree, Resend, or an Astro API route).
-      const res = await fetch('/api/contact', {
+      // AWS Lambda (infra/contact-form-lambda.mjs) sends the email through Amazon SES.
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -43,6 +45,7 @@ export default function ContactForm() {
   return (
     <MotionRoot>
       <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
         <label className="text-sm font-medium text-forest-900">
           Full name
           <input name="name" required autoComplete="name" className={field} />
