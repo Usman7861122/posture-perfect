@@ -132,14 +132,19 @@ function Panel({ k, close }: { k: Key; close: () => void }) {
     <Frame eyebrow="Contact" title="Two offices, close to you." text="Call us or book online at the office that suits you." cta={{ label: 'Book online', href: '/contact/' }} onNavigate={close}>
       <div className="grid grid-cols-2 gap-5">
         {site.locations.map((l) => (
-          <a key={l.id} href={`/locations/${l.slug}/`} onClick={close} className="group/l block border border-forest-900/15 p-6 transition-colors duration-300 hover:border-gold-500 hover:bg-ivory-100">
-            <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-gold-700">{l.city}, TX</p>
-            <p className="mt-2 font-serif text-2xl leading-tight text-forest-900">{l.name}</p>
-            <address className="mt-3 text-sm not-italic leading-relaxed text-muted">{l.street}<br />{l.cityLine}</address>
-            <p className="mt-3 text-sm text-forest-900">{site.phone}</p>
-            <p className="mt-1 text-xs text-muted">Mon, Wed, Thu 8–6 · Tue, Fri 8–2</p>
-            <span className="mt-4 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-gold-700">Hours &amp; map <span aria-hidden="true" className="transition-transform duration-300 group-hover/l:translate-x-1">→</span></span>
-          </a>
+          <div key={l.id} className="group/l border border-forest-900/15 transition-colors duration-300 hover:border-gold-500 hover:bg-ivory-100">
+            <a href={`/locations/${l.slug}/`} onClick={close} className="block p-6 pb-4">
+              <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-gold-700">{l.city}, TX</p>
+              <p className="mt-2 font-serif text-2xl leading-tight text-forest-900">{l.name}</p>
+              <address className="mt-3 text-sm not-italic leading-relaxed text-muted">{l.street}<br />{l.cityLine}</address>
+              <p className="mt-3 text-sm text-forest-900">{site.phone}</p>
+              <p className="mt-1 text-xs text-muted">Mon, Wed, Thu 8–6 · Tue, Fri 8–2</p>
+              <span className="mt-4 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-gold-700">Hours &amp; map <span aria-hidden="true" className="transition-transform duration-300 group-hover/l:translate-x-1">→</span></span>
+            </a>
+            <div className="px-6 pb-6">
+              <a href={l.bookingUrl} target="_blank" rel="noopener noreferrer" onClick={close} aria-label={`Book online at the ${l.city} office (opens in a new tab)`} className="btn-dark btn-book !min-h-11 !px-6">Book at {l.city}</a>
+            </div>
+          </div>
         ))}
       </div>
     </Frame>
@@ -335,11 +340,16 @@ export default function Header() {
 
               <MobileSection label="Contact" k="o" open={msec} setOpen={setMsec}>
                 {site.locations.map((l) => (
-                  <a key={l.id} href={`/locations/${l.slug}/`} onClick={closeMobile} className="mb-3 block border border-ivory-50/15 p-4 text-ivory-50">
+                  <div key={l.id} className="mb-3 border border-ivory-50/15">
+                  <a href={`/locations/${l.slug}/`} onClick={closeMobile} className="block p-4 pb-3 text-ivory-50">
                     <span className="block text-[10px] uppercase tracking-[0.25em] text-gold-400">{l.city}, TX</span>
                     <span className="mt-1 block font-serif text-xl">{l.name}</span>
                     <span className="mt-1 block text-sm text-ivory-200/75">{l.street}, {l.cityLine}</span>
                   </a>
+                  <div className="px-4 pb-4">
+                    <a href={l.bookingUrl} target="_blank" rel="noopener noreferrer" onClick={closeMobile} className="btn-gold btn-book w-full">Book at {l.city}</a>
+                  </div>
+                  </div>
                 ))}
               </MobileSection>
             </ul>
