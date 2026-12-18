@@ -4,7 +4,7 @@ import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
 
 const ses = new SESv2Client({ region: 'us-east-1' });
 const FROM = 'Posture Perfect Website <noreply@ironhealthsolutions.com>';
-const TO = ['drlohr@medcaretx.com', 'usman@ironhealthsolutions.com']; // TEMP: usman is a test recipient, remove after testing
+const TO = ['drlohr@medcaretx.com'];
 const ORIGINS = [
   'https://www.postureperfectwellnesscenter.com',
   'https://postureperfectwellnesscenter.com',
