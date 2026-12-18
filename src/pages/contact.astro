@@ -1,19 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactForm from '../components/react/ContactForm';
 import LocationsMap from '../components/react/LocationsMap';
 import { site } from '../data/site';
 
 const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
 ---
 
-<BaseLayout title="Book an Appointment" description="Book an appointment at Posture Perfect Wellness Center in Dallas or McKinney, TX. Call 972-792-0204 or send a request and our team will call to confirm.">
+<BaseLayout title="Book an Appointment" description="Book an appointment online at Posture Perfect Wellness Center in Dallas or McKinney, TX. Choose your office and pick a time, or call 972-792-0204.">
   <section class="section pt-40 md:pt-48">
     <div class="container-page grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
       <div>
         <p class="eyebrow">Book Online</p>
         <h1 class="display mt-5 text-forest-900">Let’s get you <em class="text-gold-600">moving again.</em></h1>
-        <p class="lead mt-6">Tell us a little about what is going on. Our team will call you to confirm a time.</p>
+        <p class="lead mt-6">Choose your office, then pick a service, a date and a time that work for you. New and returning patients can book online.</p>
         <p class="mt-8 text-sm uppercase tracking-[0.2em] text-gold-700">Appointments</p>
         <a href={site.phoneHref} class="font-serif text-4xl text-forest-900 hover:text-gold-700">{site.phone}</a>
         <div class="mt-10 space-y-8">
@@ -27,7 +26,17 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
         </div>
       </div>
       <div class="rounded-sm border border-gold-500/30 bg-ivory-100 p-6 sm:p-10">
-        <ContactForm client:load />
+        <p class="text-sm uppercase tracking-[0.2em] text-gold-700">Choose your office</p>
+        <div class="mt-6 grid gap-5">
+          {site.locations.map((l) => (
+            <div class="rounded-sm border border-forest-900/15 bg-ivory-50 p-6">
+              <p class="font-serif text-3xl text-forest-900">{l.city}</p>
+              <p class="mt-1 text-muted">{l.street}, {l.cityLine}</p>
+              <a href={l.bookingUrl} target="_blank" rel="noopener noreferrer" class="btn-dark btn-book mt-5 w-full sm:w-auto" aria-label={`Book an appointment online at the ${l.city} office (opens in a new tab)`}>Book at {l.city}</a>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-sm text-muted">The scheduler opens in a new tab. You will choose New Patient or Returning Patient, then a date and time. Prefer to talk? Call <a href={site.phoneHref} class="text-forest-900 underline underline-offset-4 hover:text-gold-700">{site.phone}</a>.</p>
       </div>
     </div>
   </section>
@@ -38,8 +47,8 @@ const dirUrl = (q: string) => `https://www.google.com/maps/dir/?api=1&destinatio
         <p class="eyebrow">How booking works</p>
         <h2 class="display mt-5 text-forest-900">Simple, <em class="text-gold-600">and personal.</em></h2>
         <ol class="mt-8 space-y-5 text-muted">
-          <li><span class="font-serif text-2xl text-forest-900">1. Send your request.</span><br />Use the form on this page, or call {site.phone} and speak with our team.</li>
-          <li><span class="font-serif text-2xl text-forest-900">2. We call to confirm.</span><br />Our team phones you to confirm a time that suits you at the Dallas or McKinney office.</li>
+          <li><span class="font-serif text-2xl text-forest-900">1. Choose your office.</span><br />Pick Dallas or McKinney above, or call {site.phone} and speak with our team.</li>
+          <li><span class="font-serif text-2xl text-forest-900">2. Pick a time.</span><br />Select New or Returning Patient, then a date and time that suits you.</li>
           <li><span class="font-serif text-2xl text-forest-900">3. Come in for your evaluation.</span><br />Your first visit starts with a careful look at what is causing your pain, so the plan fits you.</li>
         </ol>
       </div>

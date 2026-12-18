@@ -129,7 +129,7 @@ function Panel({ k, close }: { k: Key; close: () => void }) {
     );
 
   return (
-    <Frame eyebrow="Contact" title="Two offices, close to you." text="Call us or book online. We will confirm your visit by phone." cta={{ label: 'Book online', href: '/contact/' }} onNavigate={close}>
+    <Frame eyebrow="Contact" title="Two offices, close to you." text="Call us or book online at the office that suits you." cta={{ label: 'Book online', href: '/contact/' }} onNavigate={close}>
       <div className="grid grid-cols-2 gap-5">
         {site.locations.map((l) => (
           <a key={l.id} href={`/locations/${l.slug}/`} onClick={close} className="group/l block border border-forest-900/15 p-6 transition-colors duration-300 hover:border-gold-500 hover:bg-ivory-100">

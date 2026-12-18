@@ -30,6 +30,7 @@ export const site = {
       cityLine: 'Dallas, TX 75248',
       nearby: 'Dallas, Addison, Plano, Richardson, Carrollton and the greater Dallas County area',
       query: '15110 North Dallas Pkwy Suite 102 Dallas TX 75248',
+      bookingUrl: 'https://www.optimantra.com/optimus/om/patientaccess/servicesallV2?lid=bDM6TTk2dUR1bUE0dDdpVjZzZC9GLzV2RVlQUDBRWkVLTldBVWpxMXdReHJuVTI%3D&pid=bDM6MWhWS0ZZeG1jNGdiNWdBTk9lK2o3Y3J1R1RsYml3Q2orcFRrMlk5bmpGMUs%3D',
     },
     {
       id: 'mckinney',
@@ -40,6 +41,7 @@ export const site = {
       cityLine: 'McKinney, TX 75069',
       nearby: 'McKinney, Allen, Frisco, Plano, Prosper, Melissa and the greater Collin County area',
       query: '1505 Harroun St Ste F McKinney TX 75069',
+      bookingUrl: 'https://www.optimantra.com/optimus/om/patientaccess/servicesallV2?lid=bDM6SUZtbHhHS21ZNlhTbm5qdjR3Uk9naXk0U1RPc3hUalViaDh5M2RpazdtUFc%3D&pid=bDM6R1BNSHlPYnBLWGcvdlplK0xGQllMak5KMFAyYy9aZzExYTZJVTI5YW5ibHQ%3D',
     },
   ],
   // index = JS getDay() (0 = Sunday)
