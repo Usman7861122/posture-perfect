@@ -26,11 +26,12 @@ import LocationsMap from '../components/react/LocationsMap';
 import FaqAccordion from '../components/react/FaqAccordion';
 import { site } from '../data/site';
 import { img } from '../data/images';
-import { moreServices, moreConditions, blog, specialties } from '../data/content';
-import { posts, postUrl } from '../data/blog';
+import { moreServices, moreConditions, specialties } from '../data/content';
+import { posts, postUrl, sortedPosts } from '../data/blog';
 const full = new Set(Object.keys(import.meta.glob('../data/posts/*.md')).map((p) => p.split('/').pop()!.replace('.md', '')));
 const blogHref = (title: string) => { const p = posts.find((x) => x.title === title); return !p ? '/blog/' : full.has(p.slug) ? `/blog/${p.slug}/` : postUrl(p.slug); };
 const blogUrl = '/blog/';
+const latest = sortedPosts.slice(0, 4).map((p) => ({ title: p.title, tag: p.tag, image: p.image, text: p.excerpt, href: `/blog/${p.slug}/` }));
 
 const bg = (list: string[]) => list.map((u) => `url(${u})`).join(', ');
 
@@ -272,9 +273,9 @@ const jsonLd = {
       </Reveal>
       <Reveal class="mt-14">
         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {blog.map((p) => (
+          {latest.map((p) => (
             <li class="group">
-              <a href={blogHref(p.title)} class="block" target={blogHref(p.title).startsWith("http") ? "_blank" : undefined} rel={blogHref(p.title).startsWith("http") ? "noopener" : undefined}>
+              <a href={p.href} class="block">
                 <div class="relative aspect-[4/3] overflow-hidden rounded-sm ph">
                   <img src={p.image} alt="" loading="lazy" width="640" height="480" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-110" onerror="this.style.display='none'" />
                   <span class="absolute left-4 top-4 rounded-sm bg-ivory-50/95 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.15em] text-forest-900">{p.tag}</span>

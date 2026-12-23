@@ -2,7 +2,7 @@
 title: "Waking Up With Neck Pain: Pillows, Sleep Position and What to Change"
 seoTitle: "Waking Up With Neck Pain: Pillow and Sleep Position | Dallas"
 slug: waking-up-with-neck-pain-pillow-sleep-position-dallas-mckinney
-date: 2026-12-24
+date: 2026-12-23
 excerpt: "Neck stiff and sore every morning? Learn how your pillow and sleep position can strain your neck, what to change tonight and when to get checked."
 tag: "Neck & posture"
 imageAlt: "Woman sitting on the edge of her bed holding her sore neck in the morning."
